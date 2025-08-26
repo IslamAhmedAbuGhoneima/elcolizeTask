@@ -1,0 +1,94 @@
+﻿@model IEnumerable<BorrowTransactions>
+
+@{
+    ViewData["Title"] = "Transactions";
+}
+
+<h1>Transaction List</h1>
+
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if(TempData["fail"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["fail"]
+    </div>
+}
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BorrowedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateToReturn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReturnedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BoodCode)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="@(item.DateToReturn < DateOnly.FromDateTime(item.BorrowedAt)?"bg-danger text-light":"") @(item.ReturnedAt != null?"bg-success text-light":"")">
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.UserId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.BorrowedAt)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateToReturn)
+                </td>
+                
+                @if(item.ReturnedAt != null)
+                {
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DateToReturn)
+                    </td>
+                }
+                else
+                {
+                    <td class="text-warning">
+                        Not Returned yet
+                    </td>
+                }
+                <td>
+                    @Html.DisplayFor(modelItem => item.BoodCode)
+                </td>
+                @if (item.ReturnedAt == null)
+                {
+                    <td>
+                        <a class="btn btn-primary" asp-controller="Transaction" asp-action="ReturnBook" asp-route-id="@item.Id">
+                            Return Book
+                        </a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

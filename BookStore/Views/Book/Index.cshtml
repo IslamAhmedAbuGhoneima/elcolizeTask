@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Book> 
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+
+    <p>
+        <a asp-action="Create" asp-controller="Book">Add New Book</a>
+    </p>
+    <form class="d-flex justify-content-center align-items-center mt-2 mb-2">
+        <input type="search" class="form-control w-50 btn-outline-none rounded rounded-end p-1 outline-none" name="bookName" id="searchInput" placeholder="Enter search terms...">
+        <input type="submit" value="Search" class="border-0 btn btn-primary bg-success p-1 rounded rounded-end" />
+    </form>
+    <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+
+        @if(Model is not null) 
+        { 
+            @foreach (var book in Model) 
+            { 
+                <div class="col mb-5"> 
+                    <div class="card h-100"> 
+                        <!-- Product image--> 
+                        <img class="card-img-top" src="@book.ImagePath" alt="Photo for @book.Name book" /> 
+                        <!-- Product details--> 
+                        <div class="card-body p-4"> 
+                            <div class="text-center"> 
+                                <!-- Product name--> 
+                                <h5 class="fw-bolder">@book.Name</h5> 
+                                <!-- Product price--> 
+                                @(book.Copies - book.BorrowedCopies) Of @book.Copies 
+                            </div> 
+                        </div> 
+                        <!-- Product actions--> 
+
+                        <div class="card-footer p-4 pt-0 border-top-0 bg-transparent"> 
+                            <div class="d-flex justify-content-center align-items-center mt-2 mb-2">
+                                <div class="text-center">
+                                <a class="btn btn-outline-danger mt-auto" asp-action="ConfirmDelte" asp-controller="Book"  asp-route-bookCode="@book.Code">Delete</a>
+                                </div>
+                                <div class="text-center mr-2">
+                                <a class="btn btn-outline-primary  mt-auto " asp-action="Edit" asp-controller="Book" asp-route-bookCode="@book.Code">Edit</a>
+                                </div>
+                            <div class="text-center mr-2">
+                                <a class="btn btn-outline-warning mt-auto " asp-action="Details" asp-controller="Book" asp-route-bookCode="@book.Code">Details</a>
+                            </div>
+                            </div>
+
+                        </div> 
+                    </div> 
+                </div> 
+            } 
+        } 
+        else 
+        { 
+            <div class="bg-light text-light p-4 mt-5 mb-5 text-center"> 
+                There is no book Avaliable right now 
+            </div> 
+        } 
+    </div>
